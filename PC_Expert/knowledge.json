@@ -1,0 +1,1219 @@
+{
+  "version": 1,
+  "model_note": "Учебные экспертные вероятности; не получены из статистики. Модель предполагает одну основную причину и условную независимость наблюдаемых симптомов. Производные факты не учитываются повторно в формуле Байеса.",
+  "symptoms": [
+    {
+      "id": "power_dead",
+      "label": "ПК совсем не реагирует на кнопку питания",
+      "group": "Питание"
+    },
+    {
+      "id": "socket_ok",
+      "label": "Розетка и сетевой кабель проверены и исправны",
+      "group": "Питание"
+    },
+    {
+      "id": "fans_spin",
+      "label": "Вентиляторы вращаются при включении",
+      "group": "Питание"
+    },
+    {
+      "id": "power_cuts",
+      "label": "ПК внезапно выключается или перезагружается",
+      "group": "Питание"
+    },
+    {
+      "id": "load_crash",
+      "label": "Сбой появляется при игре или другой высокой нагрузке",
+      "group": "Питание"
+    },
+    {
+      "id": "no_image",
+      "label": "На мониторе нет изображения",
+      "group": "Изображение и запуск"
+    },
+    {
+      "id": "monitor_ok",
+      "label": "Монитор и видеокабель проверены и исправны",
+      "group": "Изображение и запуск"
+    },
+    {
+      "id": "beeps",
+      "label": "При запуске слышны повторяющиеся сигналы BIOS",
+      "group": "Изображение и запуск"
+    },
+    {
+      "id": "artifacts",
+      "label": "На экране появляются полосы, квадраты или искажения",
+      "group": "Изображение и запуск"
+    },
+    {
+      "id": "boot_missing",
+      "label": "Появляется сообщение No bootable device / диск не найден",
+      "group": "Накопители и ОС"
+    },
+    {
+      "id": "disk_click",
+      "label": "От жёсткого диска слышны щелчки или скрежет",
+      "group": "Накопители и ОС"
+    },
+    {
+      "id": "disk_slow",
+      "label": "Файлы открываются медленно, диск часто загружен на 100%",
+      "group": "Накопители и ОС"
+    },
+    {
+      "id": "smart_bad",
+      "label": "SMART сообщает о проблемах накопителя",
+      "group": "Накопители и ОС"
+    },
+    {
+      "id": "bsod",
+      "label": "Появляется синий экран или зависание системы",
+      "group": "Накопители и ОС"
+    },
+    {
+      "id": "recent_update",
+      "label": "Сбой начался после обновления ОС или драйвера",
+      "group": "Накопители и ОС"
+    },
+    {
+      "id": "safe_mode_ok",
+      "label": "В безопасном режиме система работает устойчиво",
+      "group": "Накопители и ОС"
+    },
+    {
+      "id": "cpu_hot",
+      "label": "Измеренная температура процессора необычно высокая",
+      "group": "Температура и шум"
+    },
+    {
+      "id": "gpu_hot",
+      "label": "Измеренная температура видеокарты необычно высокая",
+      "group": "Температура и шум"
+    },
+    {
+      "id": "fan_loud",
+      "label": "Вентиляторы работают заметно громче обычного",
+      "group": "Температура и шум"
+    },
+    {
+      "id": "fan_rattle",
+      "label": "Слышен механический треск или дребезжание вентилятора",
+      "group": "Температура и шум"
+    },
+    {
+      "id": "dust",
+      "label": "На радиаторах и вентиляторах заметен слой пыли",
+      "group": "Температура и шум"
+    },
+    {
+      "id": "cpu_fan_stopped",
+      "label": "Вентилятор процессора не вращается при нагреве",
+      "group": "Температура и шум"
+    },
+    {
+      "id": "clock_reset",
+      "label": "После отключения питания сбрасываются дата и настройки BIOS",
+      "group": "Периферия и сеть"
+    },
+    {
+      "id": "usb_fail",
+      "label": "Одно USB-устройство не определяется",
+      "group": "Периферия и сеть"
+    },
+    {
+      "id": "usb_other_ok",
+      "label": "В том же USB-порту другое устройство работает",
+      "group": "Периферия и сеть"
+    },
+    {
+      "id": "no_net",
+      "label": "На ПК нет доступа к интернету",
+      "group": "Периферия и сеть"
+    },
+    {
+      "id": "other_net_ok",
+      "label": "На других устройствах в той же сети интернет работает",
+      "group": "Периферия и сеть"
+    },
+    {
+      "id": "link_off",
+      "label": "Индикатор Ethernet не горит при подключённом кабеле",
+      "group": "Периферия и сеть"
+    },
+    {
+      "id": "ram_test_bad",
+      "label": "Тест оперативной памяти обнаружил ошибки",
+      "group": "Изображение и запуск"
+    },
+    {
+      "id": "disk_bios_present",
+      "label": "Загрузочный накопитель отображается в BIOS/UEFI",
+      "group": "Накопители и ОС"
+    }
+  ],
+  "diagnoses": [
+    {
+      "id": "psu",
+      "label": "Неисправность блока питания",
+      "advice": "Проверить БП в сервисе или подстановкой заведомо исправного совместимого блока. Не вскрывать блок питания.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.85,
+        "socket_ok": 0.95,
+        "fans_spin": 0.08,
+        "power_cuts": 0.15,
+        "load_crash": 0.15,
+        "no_image": 0.15,
+        "monitor_ok": 0.15,
+        "beeps": 0.15,
+        "artifacts": 0.15,
+        "boot_missing": 0.15,
+        "disk_click": 0.15,
+        "disk_slow": 0.15,
+        "smart_bad": 0.15,
+        "bsod": 0.15,
+        "recent_update": 0.15,
+        "safe_mode_ok": 0.15,
+        "cpu_hot": 0.15,
+        "gpu_hot": 0.15,
+        "fan_loud": 0.15,
+        "fan_rattle": 0.15,
+        "dust": 0.15,
+        "cpu_fan_stopped": 0.15,
+        "clock_reset": 0.15,
+        "usb_fail": 0.15,
+        "usb_other_ok": 0.15,
+        "no_net": 0.15,
+        "other_net_ok": 0.15,
+        "link_off": 0.15,
+        "ram_test_bad": 0.15,
+        "disk_bios_present": 0.15
+      }
+    },
+    {
+      "id": "external_power",
+      "label": "Проблема внешнего питания",
+      "advice": "Проверить розетку, сетевой фильтр, кабель и выключатель блока питания.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.95,
+        "socket_ok": 0.03,
+        "fans_spin": 0.02,
+        "power_cuts": 0.15,
+        "load_crash": 0.15,
+        "no_image": 0.15,
+        "monitor_ok": 0.15,
+        "beeps": 0.15,
+        "artifacts": 0.15,
+        "boot_missing": 0.15,
+        "disk_click": 0.15,
+        "disk_slow": 0.15,
+        "smart_bad": 0.15,
+        "bsod": 0.15,
+        "recent_update": 0.15,
+        "safe_mode_ok": 0.15,
+        "cpu_hot": 0.15,
+        "gpu_hot": 0.15,
+        "fan_loud": 0.15,
+        "fan_rattle": 0.15,
+        "dust": 0.15,
+        "cpu_fan_stopped": 0.15,
+        "clock_reset": 0.15,
+        "usb_fail": 0.15,
+        "usb_other_ok": 0.15,
+        "no_net": 0.15,
+        "other_net_ok": 0.15,
+        "link_off": 0.15,
+        "ram_test_bad": 0.15,
+        "disk_bios_present": 0.15
+      }
+    },
+    {
+      "id": "power_button",
+      "label": "Кнопка питания или её подключение",
+      "advice": "При отключённом от сети ПК проверить подключение кнопки к разъёму передней панели по инструкции платы.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.8,
+        "socket_ok": 0.9,
+        "fans_spin": 0.05,
+        "power_cuts": 0.15,
+        "load_crash": 0.15,
+        "no_image": 0.15,
+        "monitor_ok": 0.15,
+        "beeps": 0.15,
+        "artifacts": 0.15,
+        "boot_missing": 0.15,
+        "disk_click": 0.15,
+        "disk_slow": 0.15,
+        "smart_bad": 0.15,
+        "bsod": 0.15,
+        "recent_update": 0.15,
+        "safe_mode_ok": 0.15,
+        "cpu_hot": 0.15,
+        "gpu_hot": 0.15,
+        "fan_loud": 0.15,
+        "fan_rattle": 0.15,
+        "dust": 0.15,
+        "cpu_fan_stopped": 0.15,
+        "clock_reset": 0.15,
+        "usb_fail": 0.15,
+        "usb_other_ok": 0.15,
+        "no_net": 0.15,
+        "other_net_ok": 0.15,
+        "link_off": 0.15,
+        "ram_test_bad": 0.15,
+        "disk_bios_present": 0.15
+      }
+    },
+    {
+      "id": "ram",
+      "label": "Ошибка оперативной памяти",
+      "advice": "Отключить питание, проверить установку модулей и выполнить тест памяти; проверить модули по отдельности.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.15,
+        "socket_ok": 0.15,
+        "fans_spin": 0.15,
+        "power_cuts": 0.15,
+        "load_crash": 0.15,
+        "no_image": 0.6,
+        "monitor_ok": 0.15,
+        "beeps": 0.65,
+        "artifacts": 0.15,
+        "boot_missing": 0.15,
+        "disk_click": 0.15,
+        "disk_slow": 0.15,
+        "smart_bad": 0.15,
+        "bsod": 0.7,
+        "recent_update": 0.15,
+        "safe_mode_ok": 0.15,
+        "cpu_hot": 0.15,
+        "gpu_hot": 0.15,
+        "fan_loud": 0.15,
+        "fan_rattle": 0.15,
+        "dust": 0.15,
+        "cpu_fan_stopped": 0.15,
+        "clock_reset": 0.15,
+        "usb_fail": 0.15,
+        "usb_other_ok": 0.15,
+        "no_net": 0.15,
+        "other_net_ok": 0.15,
+        "link_off": 0.15,
+        "ram_test_bad": 0.95,
+        "disk_bios_present": 0.15
+      }
+    },
+    {
+      "id": "gpu",
+      "label": "Неисправность видеокарты",
+      "advice": "Проверить подключение и питание видеокарты; по возможности проверить изображение на встроенной графике.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.15,
+        "socket_ok": 0.15,
+        "fans_spin": 0.15,
+        "power_cuts": 0.15,
+        "load_crash": 0.6,
+        "no_image": 0.65,
+        "monitor_ok": 0.95,
+        "beeps": 0.15,
+        "artifacts": 0.92,
+        "boot_missing": 0.15,
+        "disk_click": 0.15,
+        "disk_slow": 0.15,
+        "smart_bad": 0.15,
+        "bsod": 0.15,
+        "recent_update": 0.15,
+        "safe_mode_ok": 0.15,
+        "cpu_hot": 0.15,
+        "gpu_hot": 0.15,
+        "fan_loud": 0.15,
+        "fan_rattle": 0.15,
+        "dust": 0.15,
+        "cpu_fan_stopped": 0.15,
+        "clock_reset": 0.15,
+        "usb_fail": 0.15,
+        "usb_other_ok": 0.15,
+        "no_net": 0.15,
+        "other_net_ok": 0.15,
+        "link_off": 0.15,
+        "ram_test_bad": 0.15,
+        "disk_bios_present": 0.15
+      }
+    },
+    {
+      "id": "display",
+      "label": "Монитор или видеокабель",
+      "advice": "Проверить вход монитора, кабель и подключение к другому источнику изображения.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.15,
+        "socket_ok": 0.15,
+        "fans_spin": 0.9,
+        "power_cuts": 0.15,
+        "load_crash": 0.15,
+        "no_image": 0.95,
+        "monitor_ok": 0.03,
+        "beeps": 0.15,
+        "artifacts": 0.15,
+        "boot_missing": 0.15,
+        "disk_click": 0.15,
+        "disk_slow": 0.15,
+        "smart_bad": 0.15,
+        "bsod": 0.15,
+        "recent_update": 0.15,
+        "safe_mode_ok": 0.15,
+        "cpu_hot": 0.15,
+        "gpu_hot": 0.15,
+        "fan_loud": 0.15,
+        "fan_rattle": 0.15,
+        "dust": 0.15,
+        "cpu_fan_stopped": 0.15,
+        "clock_reset": 0.15,
+        "usb_fail": 0.15,
+        "usb_other_ok": 0.15,
+        "no_net": 0.15,
+        "other_net_ok": 0.15,
+        "link_off": 0.15,
+        "ram_test_bad": 0.15,
+        "disk_bios_present": 0.15
+      }
+    },
+    {
+      "id": "cpu_overheat",
+      "label": "Перегрев процессора",
+      "advice": "Проверить температуру под контролируемой нагрузкой, крепление кулера и охлаждение. При перегреве прекратить нагрузку.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.15,
+        "socket_ok": 0.15,
+        "fans_spin": 0.15,
+        "power_cuts": 0.7,
+        "load_crash": 0.8,
+        "no_image": 0.15,
+        "monitor_ok": 0.15,
+        "beeps": 0.15,
+        "artifacts": 0.15,
+        "boot_missing": 0.15,
+        "disk_click": 0.15,
+        "disk_slow": 0.15,
+        "smart_bad": 0.15,
+        "bsod": 0.15,
+        "recent_update": 0.15,
+        "safe_mode_ok": 0.15,
+        "cpu_hot": 0.95,
+        "gpu_hot": 0.15,
+        "fan_loud": 0.8,
+        "fan_rattle": 0.15,
+        "dust": 0.15,
+        "cpu_fan_stopped": 0.15,
+        "clock_reset": 0.15,
+        "usb_fail": 0.15,
+        "usb_other_ok": 0.15,
+        "no_net": 0.15,
+        "other_net_ok": 0.15,
+        "link_off": 0.15,
+        "ram_test_bad": 0.15,
+        "disk_bios_present": 0.15
+      }
+    },
+    {
+      "id": "gpu_overheat",
+      "label": "Перегрев видеокарты",
+      "advice": "Проверить охлаждение видеокарты и вентиляцию корпуса; снизить нагрузку до устранения перегрева.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.15,
+        "socket_ok": 0.15,
+        "fans_spin": 0.15,
+        "power_cuts": 0.15,
+        "load_crash": 0.85,
+        "no_image": 0.15,
+        "monitor_ok": 0.15,
+        "beeps": 0.15,
+        "artifacts": 0.55,
+        "boot_missing": 0.15,
+        "disk_click": 0.15,
+        "disk_slow": 0.15,
+        "smart_bad": 0.15,
+        "bsod": 0.15,
+        "recent_update": 0.15,
+        "safe_mode_ok": 0.15,
+        "cpu_hot": 0.15,
+        "gpu_hot": 0.95,
+        "fan_loud": 0.8,
+        "fan_rattle": 0.15,
+        "dust": 0.15,
+        "cpu_fan_stopped": 0.15,
+        "clock_reset": 0.15,
+        "usb_fail": 0.15,
+        "usb_other_ok": 0.15,
+        "no_net": 0.15,
+        "other_net_ok": 0.15,
+        "link_off": 0.15,
+        "ram_test_bad": 0.15,
+        "disk_bios_present": 0.15
+      }
+    },
+    {
+      "id": "dust",
+      "label": "Загрязнение системы охлаждения",
+      "advice": "Обесточить ПК и очистить радиаторы и фильтры по инструкции производителя.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.15,
+        "socket_ok": 0.15,
+        "fans_spin": 0.15,
+        "power_cuts": 0.15,
+        "load_crash": 0.15,
+        "no_image": 0.15,
+        "monitor_ok": 0.15,
+        "beeps": 0.15,
+        "artifacts": 0.15,
+        "boot_missing": 0.15,
+        "disk_click": 0.15,
+        "disk_slow": 0.15,
+        "smart_bad": 0.15,
+        "bsod": 0.15,
+        "recent_update": 0.15,
+        "safe_mode_ok": 0.15,
+        "cpu_hot": 0.65,
+        "gpu_hot": 0.6,
+        "fan_loud": 0.85,
+        "fan_rattle": 0.15,
+        "dust": 0.97,
+        "cpu_fan_stopped": 0.15,
+        "clock_reset": 0.15,
+        "usb_fail": 0.15,
+        "usb_other_ok": 0.15,
+        "no_net": 0.15,
+        "other_net_ok": 0.15,
+        "link_off": 0.15,
+        "ram_test_bad": 0.15,
+        "disk_bios_present": 0.15
+      }
+    },
+    {
+      "id": "cpu_fan",
+      "label": "Остановка вентилятора процессора",
+      "advice": "Выключить ПК. Проверить подключение вентилятора и заменить неисправный кулер.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.15,
+        "socket_ok": 0.15,
+        "fans_spin": 0.15,
+        "power_cuts": 0.7,
+        "load_crash": 0.15,
+        "no_image": 0.15,
+        "monitor_ok": 0.15,
+        "beeps": 0.15,
+        "artifacts": 0.15,
+        "boot_missing": 0.15,
+        "disk_click": 0.15,
+        "disk_slow": 0.15,
+        "smart_bad": 0.15,
+        "bsod": 0.15,
+        "recent_update": 0.15,
+        "safe_mode_ok": 0.15,
+        "cpu_hot": 0.95,
+        "gpu_hot": 0.15,
+        "fan_loud": 0.15,
+        "fan_rattle": 0.15,
+        "dust": 0.15,
+        "cpu_fan_stopped": 0.97,
+        "clock_reset": 0.15,
+        "usb_fail": 0.15,
+        "usb_other_ok": 0.15,
+        "no_net": 0.15,
+        "other_net_ok": 0.15,
+        "link_off": 0.15,
+        "ram_test_bad": 0.15,
+        "disk_bios_present": 0.15
+      }
+    },
+    {
+      "id": "fan_bearing",
+      "label": "Износ вентилятора или касание кабеля",
+      "advice": "Обесточить ПК, проверить свободное вращение и отсутствие касания проводов. При износе заменить вентилятор.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.15,
+        "socket_ok": 0.15,
+        "fans_spin": 0.15,
+        "power_cuts": 0.15,
+        "load_crash": 0.15,
+        "no_image": 0.15,
+        "monitor_ok": 0.15,
+        "beeps": 0.15,
+        "artifacts": 0.15,
+        "boot_missing": 0.15,
+        "disk_click": 0.15,
+        "disk_slow": 0.15,
+        "smart_bad": 0.15,
+        "bsod": 0.15,
+        "recent_update": 0.15,
+        "safe_mode_ok": 0.15,
+        "cpu_hot": 0.15,
+        "gpu_hot": 0.15,
+        "fan_loud": 0.8,
+        "fan_rattle": 0.97,
+        "dust": 0.15,
+        "cpu_fan_stopped": 0.15,
+        "clock_reset": 0.15,
+        "usb_fail": 0.15,
+        "usb_other_ok": 0.15,
+        "no_net": 0.15,
+        "other_net_ok": 0.15,
+        "link_off": 0.15,
+        "ram_test_bad": 0.15,
+        "disk_bios_present": 0.15
+      }
+    },
+    {
+      "id": "hdd",
+      "label": "Повреждение жёсткого диска",
+      "advice": "Сохранить доступные важные данные. При щелчках избегать повторных запусков; для ценных данных обратиться в сервис.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.15,
+        "socket_ok": 0.15,
+        "fans_spin": 0.15,
+        "power_cuts": 0.15,
+        "load_crash": 0.15,
+        "no_image": 0.15,
+        "monitor_ok": 0.15,
+        "beeps": 0.15,
+        "artifacts": 0.15,
+        "boot_missing": 0.15,
+        "disk_click": 0.95,
+        "disk_slow": 0.8,
+        "smart_bad": 0.92,
+        "bsod": 0.15,
+        "recent_update": 0.15,
+        "safe_mode_ok": 0.15,
+        "cpu_hot": 0.15,
+        "gpu_hot": 0.15,
+        "fan_loud": 0.15,
+        "fan_rattle": 0.15,
+        "dust": 0.15,
+        "cpu_fan_stopped": 0.15,
+        "clock_reset": 0.15,
+        "usb_fail": 0.15,
+        "usb_other_ok": 0.15,
+        "no_net": 0.15,
+        "other_net_ok": 0.15,
+        "link_off": 0.15,
+        "ram_test_bad": 0.15,
+        "disk_bios_present": 0.15
+      }
+    },
+    {
+      "id": "ssd",
+      "label": "Деградация накопителя",
+      "advice": "Создать резервную копию, проверить SMART и диагностикой производителя; при подтверждении ошибок заменить накопитель.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.15,
+        "socket_ok": 0.15,
+        "fans_spin": 0.15,
+        "power_cuts": 0.15,
+        "load_crash": 0.15,
+        "no_image": 0.15,
+        "monitor_ok": 0.15,
+        "beeps": 0.15,
+        "artifacts": 0.15,
+        "boot_missing": 0.15,
+        "disk_click": 0.04,
+        "disk_slow": 0.9,
+        "smart_bad": 0.95,
+        "bsod": 0.15,
+        "recent_update": 0.15,
+        "safe_mode_ok": 0.15,
+        "cpu_hot": 0.15,
+        "gpu_hot": 0.15,
+        "fan_loud": 0.15,
+        "fan_rattle": 0.15,
+        "dust": 0.15,
+        "cpu_fan_stopped": 0.15,
+        "clock_reset": 0.15,
+        "usb_fail": 0.15,
+        "usb_other_ok": 0.15,
+        "no_net": 0.15,
+        "other_net_ok": 0.15,
+        "link_off": 0.15,
+        "ram_test_bad": 0.15,
+        "disk_bios_present": 0.15
+      }
+    },
+    {
+      "id": "bootloader",
+      "label": "Повреждение загрузчика или порядка загрузки",
+      "advice": "Проверить порядок загрузки UEFI. Восстанавливать загрузчик средствами ОС после резервного копирования.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.15,
+        "socket_ok": 0.15,
+        "fans_spin": 0.15,
+        "power_cuts": 0.15,
+        "load_crash": 0.15,
+        "no_image": 0.15,
+        "monitor_ok": 0.15,
+        "beeps": 0.15,
+        "artifacts": 0.15,
+        "boot_missing": 0.95,
+        "disk_click": 0.15,
+        "disk_slow": 0.15,
+        "smart_bad": 0.06,
+        "bsod": 0.15,
+        "recent_update": 0.15,
+        "safe_mode_ok": 0.15,
+        "cpu_hot": 0.15,
+        "gpu_hot": 0.15,
+        "fan_loud": 0.15,
+        "fan_rattle": 0.15,
+        "dust": 0.15,
+        "cpu_fan_stopped": 0.15,
+        "clock_reset": 0.15,
+        "usb_fail": 0.15,
+        "usb_other_ok": 0.15,
+        "no_net": 0.15,
+        "other_net_ok": 0.15,
+        "link_off": 0.15,
+        "ram_test_bad": 0.15,
+        "disk_bios_present": 0.95
+      }
+    },
+    {
+      "id": "disk_connection",
+      "label": "Накопитель не подключён или не определяется",
+      "advice": "Обесточить ПК и проверить разъёмы питания и данных накопителя. Проверить его на другом совместимом подключении.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.15,
+        "socket_ok": 0.15,
+        "fans_spin": 0.15,
+        "power_cuts": 0.15,
+        "load_crash": 0.15,
+        "no_image": 0.15,
+        "monitor_ok": 0.15,
+        "beeps": 0.15,
+        "artifacts": 0.15,
+        "boot_missing": 0.95,
+        "disk_click": 0.15,
+        "disk_slow": 0.15,
+        "smart_bad": 0.15,
+        "bsod": 0.15,
+        "recent_update": 0.15,
+        "safe_mode_ok": 0.15,
+        "cpu_hot": 0.15,
+        "gpu_hot": 0.15,
+        "fan_loud": 0.15,
+        "fan_rattle": 0.15,
+        "dust": 0.15,
+        "cpu_fan_stopped": 0.15,
+        "clock_reset": 0.15,
+        "usb_fail": 0.15,
+        "usb_other_ok": 0.15,
+        "no_net": 0.15,
+        "other_net_ok": 0.15,
+        "link_off": 0.15,
+        "ram_test_bad": 0.15,
+        "disk_bios_present": 0.03
+      }
+    },
+    {
+      "id": "driver",
+      "label": "Сбой драйвера или обновления ОС",
+      "advice": "В безопасном режиме откатить последнее обновление или драйвер и проверить устойчивость системы.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.15,
+        "socket_ok": 0.15,
+        "fans_spin": 0.15,
+        "power_cuts": 0.15,
+        "load_crash": 0.15,
+        "no_image": 0.15,
+        "monitor_ok": 0.15,
+        "beeps": 0.15,
+        "artifacts": 0.15,
+        "boot_missing": 0.15,
+        "disk_click": 0.15,
+        "disk_slow": 0.15,
+        "smart_bad": 0.15,
+        "bsod": 0.9,
+        "recent_update": 0.95,
+        "safe_mode_ok": 0.95,
+        "cpu_hot": 0.15,
+        "gpu_hot": 0.15,
+        "fan_loud": 0.15,
+        "fan_rattle": 0.15,
+        "dust": 0.15,
+        "cpu_fan_stopped": 0.15,
+        "clock_reset": 0.15,
+        "usb_fail": 0.15,
+        "usb_other_ok": 0.15,
+        "no_net": 0.15,
+        "other_net_ok": 0.15,
+        "link_off": 0.15,
+        "ram_test_bad": 0.15,
+        "disk_bios_present": 0.15
+      }
+    },
+    {
+      "id": "cmos",
+      "label": "Разряженная батарейка CMOS",
+      "advice": "Уточнить тип батарейки в инструкции платы; при отключённом питании заменить её и настроить дату и UEFI.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.15,
+        "socket_ok": 0.15,
+        "fans_spin": 0.15,
+        "power_cuts": 0.15,
+        "load_crash": 0.15,
+        "no_image": 0.15,
+        "monitor_ok": 0.15,
+        "beeps": 0.15,
+        "artifacts": 0.15,
+        "boot_missing": 0.15,
+        "disk_click": 0.15,
+        "disk_slow": 0.15,
+        "smart_bad": 0.15,
+        "bsod": 0.15,
+        "recent_update": 0.15,
+        "safe_mode_ok": 0.15,
+        "cpu_hot": 0.15,
+        "gpu_hot": 0.15,
+        "fan_loud": 0.15,
+        "fan_rattle": 0.15,
+        "dust": 0.15,
+        "cpu_fan_stopped": 0.15,
+        "clock_reset": 0.97,
+        "usb_fail": 0.15,
+        "usb_other_ok": 0.15,
+        "no_net": 0.15,
+        "other_net_ok": 0.15,
+        "link_off": 0.15,
+        "ram_test_bad": 0.15,
+        "disk_bios_present": 0.15
+      }
+    },
+    {
+      "id": "usb_device",
+      "label": "Неисправность USB-устройства или его кабеля",
+      "advice": "Проверить устройство другим кабелем и на другом ПК; при подтверждении заменить кабель или устройство.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.15,
+        "socket_ok": 0.15,
+        "fans_spin": 0.15,
+        "power_cuts": 0.15,
+        "load_crash": 0.15,
+        "no_image": 0.15,
+        "monitor_ok": 0.15,
+        "beeps": 0.15,
+        "artifacts": 0.15,
+        "boot_missing": 0.15,
+        "disk_click": 0.15,
+        "disk_slow": 0.15,
+        "smart_bad": 0.15,
+        "bsod": 0.15,
+        "recent_update": 0.15,
+        "safe_mode_ok": 0.15,
+        "cpu_hot": 0.15,
+        "gpu_hot": 0.15,
+        "fan_loud": 0.15,
+        "fan_rattle": 0.15,
+        "dust": 0.15,
+        "cpu_fan_stopped": 0.15,
+        "clock_reset": 0.15,
+        "usb_fail": 0.95,
+        "usb_other_ok": 0.95,
+        "no_net": 0.15,
+        "other_net_ok": 0.15,
+        "link_off": 0.15,
+        "ram_test_bad": 0.15,
+        "disk_bios_present": 0.15
+      }
+    },
+    {
+      "id": "network_adapter",
+      "label": "Проблема сетевого подключения ПК",
+      "advice": "Проверить Ethernet-кабель, порт маршрутизатора, состояние адаптера и его драйвер.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.15,
+        "socket_ok": 0.15,
+        "fans_spin": 0.15,
+        "power_cuts": 0.15,
+        "load_crash": 0.15,
+        "no_image": 0.15,
+        "monitor_ok": 0.15,
+        "beeps": 0.15,
+        "artifacts": 0.15,
+        "boot_missing": 0.15,
+        "disk_click": 0.15,
+        "disk_slow": 0.15,
+        "smart_bad": 0.15,
+        "bsod": 0.15,
+        "recent_update": 0.15,
+        "safe_mode_ok": 0.15,
+        "cpu_hot": 0.15,
+        "gpu_hot": 0.15,
+        "fan_loud": 0.15,
+        "fan_rattle": 0.15,
+        "dust": 0.15,
+        "cpu_fan_stopped": 0.15,
+        "clock_reset": 0.15,
+        "usb_fail": 0.15,
+        "usb_other_ok": 0.15,
+        "no_net": 0.97,
+        "other_net_ok": 0.95,
+        "link_off": 0.8,
+        "ram_test_bad": 0.15,
+        "disk_bios_present": 0.15
+      }
+    },
+    {
+      "id": "router",
+      "label": "Проблема маршрутизатора или провайдера",
+      "advice": "Проверить доступ в сеть с других устройств, состояние маршрутизатора и информацию провайдера.",
+      "prior": 0.045,
+      "likelihoods": {
+        "power_dead": 0.15,
+        "socket_ok": 0.15,
+        "fans_spin": 0.15,
+        "power_cuts": 0.15,
+        "load_crash": 0.15,
+        "no_image": 0.15,
+        "monitor_ok": 0.15,
+        "beeps": 0.15,
+        "artifacts": 0.15,
+        "boot_missing": 0.15,
+        "disk_click": 0.15,
+        "disk_slow": 0.15,
+        "smart_bad": 0.15,
+        "bsod": 0.15,
+        "recent_update": 0.15,
+        "safe_mode_ok": 0.15,
+        "cpu_hot": 0.15,
+        "gpu_hot": 0.15,
+        "fan_loud": 0.15,
+        "fan_rattle": 0.15,
+        "dust": 0.15,
+        "cpu_fan_stopped": 0.15,
+        "clock_reset": 0.15,
+        "usb_fail": 0.15,
+        "usb_other_ok": 0.15,
+        "no_net": 0.98,
+        "other_net_ok": 0.03,
+        "link_off": 0.15,
+        "ram_test_bad": 0.15,
+        "disk_bios_present": 0.15
+      }
+    },
+    {
+      "id": "other",
+      "label": "Другая или неучтённая причина",
+      "advice": "Уточнить симптомы и выполнить дополнительную диагностику. Возможно сочетание неисправностей.",
+      "prior": 0.1,
+      "likelihoods": {
+        "power_dead": 0.3,
+        "socket_ok": 0.3,
+        "fans_spin": 0.3,
+        "power_cuts": 0.3,
+        "load_crash": 0.3,
+        "no_image": 0.3,
+        "monitor_ok": 0.3,
+        "beeps": 0.3,
+        "artifacts": 0.3,
+        "boot_missing": 0.3,
+        "disk_click": 0.3,
+        "disk_slow": 0.3,
+        "smart_bad": 0.3,
+        "bsod": 0.3,
+        "recent_update": 0.3,
+        "safe_mode_ok": 0.3,
+        "cpu_hot": 0.3,
+        "gpu_hot": 0.3,
+        "fan_loud": 0.3,
+        "fan_rattle": 0.3,
+        "dust": 0.3,
+        "cpu_fan_stopped": 0.3,
+        "clock_reset": 0.3,
+        "usb_fail": 0.3,
+        "usb_other_ok": 0.3,
+        "no_net": 0.3,
+        "other_net_ok": 0.3,
+        "link_off": 0.3,
+        "ram_test_bad": 0.3,
+        "disk_bios_present": 0.3
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "R01",
+      "when": {
+        "power_dead": true,
+        "socket_ok": true
+      },
+      "then": "power_path",
+      "text": "Внешнее питание проверено, но ПК не включается"
+    },
+    {
+      "id": "R02",
+      "when": {
+        "ram_test_bad": true
+      },
+      "then": "memory_problem",
+      "text": "Тест подтвердил ошибки памяти"
+    },
+    {
+      "id": "R03",
+      "when": {
+        "no_image": true,
+        "monitor_ok": true,
+        "fans_spin": true
+      },
+      "then": "video_problem",
+      "text": "Проверенный монитор не получает изображение от работающего ПК"
+    },
+    {
+      "id": "R04",
+      "when": {
+        "load_crash": true,
+        "fan_loud": true
+      },
+      "then": "thermal_problem",
+      "text": "Сбой под нагрузкой сопровождается усиленной работой охлаждения"
+    },
+    {
+      "id": "R05",
+      "when": {
+        "dust": true,
+        "fan_loud": true
+      },
+      "then": "cooling_dirty",
+      "text": "Пыль и повышенный шум указывают на загрязнение охлаждения"
+    },
+    {
+      "id": "R06",
+      "when": {
+        "fan_rattle": true
+      },
+      "then": "mechanical_noise",
+      "text": "Обнаружен механический шум вентилятора"
+    },
+    {
+      "id": "R07",
+      "when": {
+        "disk_slow": true
+      },
+      "then": "storage_warning",
+      "text": "Наблюдается снижение производительности накопителя"
+    },
+    {
+      "id": "R08",
+      "when": {
+        "boot_missing": true
+      },
+      "then": "boot_problem",
+      "text": "UEFI не находит загрузочную систему"
+    },
+    {
+      "id": "R09",
+      "when": {
+        "bsod": true,
+        "safe_mode_ok": true
+      },
+      "then": "software_problem",
+      "text": "Безопасный режим устраняет сбой"
+    },
+    {
+      "id": "R10",
+      "when": {
+        "no_net": true,
+        "other_net_ok": true
+      },
+      "then": "network_local",
+      "text": "Сбой доступа локализован на данном ПК"
+    },
+    {
+      "id": "R11",
+      "when": {
+        "power_path": true,
+        "fans_spin": false
+      },
+      "then": "diagnosis:psu",
+      "text": "Неисправность блока питания"
+    },
+    {
+      "id": "R12",
+      "when": {
+        "power_dead": true,
+        "socket_ok": false
+      },
+      "then": "diagnosis:external_power",
+      "text": "Проблема внешнего питания"
+    },
+    {
+      "id": "R13",
+      "when": {
+        "power_path": true
+      },
+      "then": "diagnosis:power_button",
+      "text": "Кнопка питания или её подключение"
+    },
+    {
+      "id": "R14",
+      "when": {
+        "memory_problem": true
+      },
+      "then": "diagnosis:ram",
+      "text": "Ошибка оперативной памяти"
+    },
+    {
+      "id": "R15",
+      "when": {
+        "video_problem": true,
+        "artifacts": true
+      },
+      "then": "diagnosis:gpu",
+      "text": "Неисправность видеокарты"
+    },
+    {
+      "id": "R16",
+      "when": {
+        "no_image": true,
+        "monitor_ok": false
+      },
+      "then": "diagnosis:display",
+      "text": "Монитор или видеокабель"
+    },
+    {
+      "id": "R17",
+      "when": {
+        "thermal_problem": true,
+        "cpu_hot": true
+      },
+      "then": "diagnosis:cpu_overheat",
+      "text": "Перегрев процессора"
+    },
+    {
+      "id": "R18",
+      "when": {
+        "thermal_problem": true,
+        "gpu_hot": true
+      },
+      "then": "diagnosis:gpu_overheat",
+      "text": "Перегрев видеокарты"
+    },
+    {
+      "id": "R19",
+      "when": {
+        "cooling_dirty": true
+      },
+      "then": "diagnosis:dust",
+      "text": "Загрязнение системы охлаждения"
+    },
+    {
+      "id": "R20",
+      "when": {
+        "cpu_fan_stopped": true,
+        "cpu_hot": true
+      },
+      "then": "diagnosis:cpu_fan",
+      "text": "Остановка вентилятора процессора"
+    },
+    {
+      "id": "R21",
+      "when": {
+        "mechanical_noise": true
+      },
+      "then": "diagnosis:fan_bearing",
+      "text": "Износ вентилятора или касание кабеля"
+    },
+    {
+      "id": "R22",
+      "when": {
+        "storage_warning": true,
+        "disk_click": true
+      },
+      "then": "diagnosis:hdd",
+      "text": "Повреждение жёсткого диска"
+    },
+    {
+      "id": "R23",
+      "when": {
+        "storage_warning": true,
+        "smart_bad": true
+      },
+      "then": "diagnosis:ssd",
+      "text": "Деградация накопителя"
+    },
+    {
+      "id": "R24",
+      "when": {
+        "boot_problem": true,
+        "disk_bios_present": true
+      },
+      "then": "diagnosis:bootloader",
+      "text": "Повреждение загрузчика или порядка загрузки"
+    },
+    {
+      "id": "R25",
+      "when": {
+        "boot_problem": true,
+        "disk_bios_present": false
+      },
+      "then": "diagnosis:disk_connection",
+      "text": "Накопитель не подключён или не определяется"
+    },
+    {
+      "id": "R26",
+      "when": {
+        "software_problem": true,
+        "recent_update": true
+      },
+      "then": "diagnosis:driver",
+      "text": "Сбой драйвера или обновления ОС"
+    },
+    {
+      "id": "R27",
+      "when": {
+        "clock_reset": true
+      },
+      "then": "diagnosis:cmos",
+      "text": "Разряженная батарейка CMOS"
+    },
+    {
+      "id": "R28",
+      "when": {
+        "usb_fail": true,
+        "usb_other_ok": true
+      },
+      "then": "diagnosis:usb_device",
+      "text": "Неисправность USB-устройства или его кабеля"
+    },
+    {
+      "id": "R29",
+      "when": {
+        "network_local": true
+      },
+      "then": "diagnosis:network_adapter",
+      "text": "Проблема сетевого подключения ПК"
+    },
+    {
+      "id": "R30",
+      "when": {
+        "no_net": true,
+        "other_net_ok": false
+      },
+      "then": "diagnosis:router",
+      "text": "Проблема маршрутизатора или провайдера"
+    }
+  ]
+}
